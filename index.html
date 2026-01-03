@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Proposal ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Floating Hearts -->
+<div class="hearts"></div>
+
+<div class="wrapper">
+    <div class="main-card">
+
+        <div class="image-section">
+            <img src="./photos/IMG_5127.JPG" alt="Memory 1">
+            <img src="./photos/WhatsApp Image 2026-01-04 at 1.52.04 AM.jpeg" alt="Memory 2">
+        </div>
+
+        <h1>প্রথম দেখাতেই হৃদয় হারিয়েছিলাম ❤️</h1>
+
+        <p class="intro-text">
+            জানি না কিভাবে শুরু হলো,  
+            শুধু জানি তোমার চোখে আমি হারাই,  
+            তোমার হাসিতে আমি ভাসি,  
+            আর প্রতিটা মুহূর্ত তোমার কথা ভাবি।  
+            এই অনুভূতিটা আজ আর চাপা রাখব না…
+        </p>
+
+        <button class="main-btn" onclick="showProposal()">একটা কথা বলবো?</button>
+
+        <div class="proposal-card" id="proposal">
+            <h2>আমার জীবনের সবচেয়ে সুন্দর প্রস্তাব 💍</h2>
+            <p>
+                আমি চাই আমার প্রতিটা দিন শুরু হোক তোমার সঙ্গে,  
+                প্রতিটা রাত শেষ হোক তোমার নাম নিয়ে।  
+                সুখ-কষ্ট, হাসি-কান্না—সবকিছুতে তুমি কি আমার পাশে থাকবে?
+            </p>
+
+            <div class="btn-group">
+                <button class="yes" onclick="yesClicked()">Yes ❤️</button>
+                <button class="no" id="noBtn">No 🙈</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Full Screen Video -->
+<div class="fullscreen-video" id="fullVideo">
+    <video id="loveVideo" autoplay controls>
+        <source src="./vidio/WhatsApp Video 2026-01-04 at 1.57.44 AM.mp4" type="video/mp4">
+        তোমার ব্রাউজার ভিডিও সাপোর্ট করছে না।
+    </video>
+</div>
+
+<script>
+// Floating hearts
+setInterval(() => {
+    const heart = document.createElement("span");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.querySelector(".hearts").appendChild(heart);
+    setTimeout(()=>{heart.remove()},5000);
+},400);
+
+// Show Proposal Card
+function showProposal(){
+    document.getElementById("proposal").style.display = "block";
+}
+
+// No Button Escape
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 250 - 125;
+    const y = Math.random() * 150 - 75;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// Yes Button → Show Full Screen Video
+function yesClicked(){
+    document.getElementById("fullVideo").style.display = "flex";
+    const vid = document.getElementById("loveVideo");
+    vid.play();
+}
+</script>
+
+</body>
+</html>
